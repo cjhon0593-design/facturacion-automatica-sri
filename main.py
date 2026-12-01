@@ -57,20 +57,52 @@ def screenshot(page, nombre):
 
 
 def seleccionar_option_por_texto(page, selector, texto):
+    # Primero intenta el selector histórico; si el SRI cambia IDs internos,
+    # busca la opción por su texto en todos los <select> de la pantalla.
     select = page.locator(selector)
-    select.wait_for(state="attached", timeout=30000)
-    opciones = select.locator("option")
-    for i in range(opciones.count()):
-        opcion = opciones.nth(i)
-        etiqueta = opcion.inner_text().strip()
-        valor = opcion.get_attribute("value")
-        if texto.upper() in etiqueta.upper():
-            select.select_option(value=valor)
-            select.dispatch_event("change")
-            page.wait_for_timeout(1800)
-            print(f"Seleccionado: {etiqueta} | valor={valor}")
-            return etiqueta
-    raise RuntimeError(f"No se encontró la opción: {texto}")
+    try:
+        select.wait_for(state="attached", timeout=5000)
+        candidatos = [select]
+    except Exception:
+        candidatos = []
+        selects = page.locator("select:visible")
+        for i in range(selects.count()):
+            candidatos.append(selects.nth(i))
+
+    vistos = set()
+    for candidato in candidatos:
+        try:
+            opciones = candidato.locator("option")
+            for i in range(opciones.count()):
+                opcion = opciones.nth(i)
+                etiqueta = opcion.inner_text().strip()
+                valor = opcion.get_attribute("value")
+                if texto.casefold() in etiqueta.casefold() and valor is not None:
+                    chave = (candidato.get_attribute("id"), valor)
+                    if chave in vistos:
+                        continue
+                    vistos.add(chave)
+                    candidato.select_option(value=valor)
+                    candidato.dispatch_event("change")
+                    page.wait_for_timeout(1800)
+                    print(f"Seleccionado: {etiqueta} | valor={valor}")
+                    return etiqueta
+        except Exception:
+            continue
+    # Diagnóstico útil si cambian nuevamente los nombres/IDs del formulario.
+    resumen = []
+    selects = page.locator("select:visible")
+    for i in range(min(selects.count(), 30)):
+        el = selects.nth(i)
+        try:
+            resumen.append({
+                "id": el.get_attribute("id"),
+                "name": el.get_attribute("name"),
+                "opciones": el.locator("option").all_inner_texts()[:12],
+            })
+        except Exception:
+            pass
+    raise RuntimeError(f"No se encontró la opción '{texto}' en los select visibles. Selects: {resumen}")
 
 
 def sobrescribir_campo(page, selector, valor, nombre):
