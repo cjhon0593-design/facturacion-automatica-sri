@@ -96,5 +96,19 @@
     "informacion_adicional": "SERVICIOS MES DE NOVIEMBRE 2026",
     "observacion": "Confirmación visible del SRI",
     "respuesta_sri": "0401995824001\nCERON TULCAN JHON MAICOL\n \n   Emisión - Factura\nConfiguración \nEmisión \nComprobantes \nAyuda \nFactura\nPendientes\nNueva factura\nNúmero de autorización:\n0111202601040199582400120011000000000674876576911\nNúmero de comprobante:\n001-100-000000067\nCorreo enviado a:\njuan.campana@fcomex.com\nVer RIDE\n\nFactura\n\nAdministración\n\nProductos y servicios\nwww.sri.gob.ec"
+  },
+  "gloria_pardo-2026-12": {
+    "estado": "AUTORIZADA",
+    "cliente_id": "gloria_pardo",
+    "ruc": "1723041156001",
+    "razon_social": "PARDO AGURTO GLORIA ALEXANDRA",
+    "periodo": "2026-12",
+    "fecha_ejecucion": "2026-12-02T08:01:43.582173-05:00",
+    "subtotal": 230.0,
+    "iva": 34.5,
+    "total": 264.5,
+    "informacion_adicional": "SERVICIOS MES DE DICIEMBRE 2026",
+    "observacion": "Confirmación visible del SRI",
+    "respuesta_sri": "0401995824001\nCERON TULCAN JHON MAICOL\n \n   Emisión - Factura\nConfiguración \nEmisión \nComprobantes \nAyuda \nFactura\nPendientes\nNueva factura\nNúmero de autorización:\n0212202601040199582400120011000000000684009794511\nNúmero de comprobante:\n001-100-000000068\nCorreo enviado a:\ngloriapardoa2021@gmail.com\nVer RIDE\n\nFactura\n\nAdministración\n\nProductos y servicios\nwww.sri.gob.ec"
   }
 }
