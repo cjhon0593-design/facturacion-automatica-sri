@@ -110,5 +110,19 @@
     "informacion_adicional": "SERVICIOS MES DE DICIEMBRE 2026",
     "observacion": "Confirmación visible del SRI",
     "respuesta_sri": "0401995824001\nCERON TULCAN JHON MAICOL\n \n   Emisión - Factura\nConfiguración \nEmisión \nComprobantes \nAyuda \nFactura\nPendientes\nNueva factura\nNúmero de autorización:\n0212202601040199582400120011000000000684009794511\nNúmero de comprobante:\n001-100-000000068\nCorreo enviado a:\ngloriapardoa2021@gmail.com\nVer RIDE\n\nFactura\n\nAdministración\n\nProductos y servicios\nwww.sri.gob.ec"
+  },
+  "fcomex-2026-12": {
+    "estado": "AUTORIZADA",
+    "cliente_id": "fcomex",
+    "ruc": "1793149405001",
+    "razon_social": "FACILITADORES DE COMERCIO EXTERIOR FCOMEX S.A.S.",
+    "periodo": "2026-12",
+    "fecha_ejecucion": "2026-12-02T08:03:45.389930-05:00",
+    "subtotal": 200.0,
+    "iva": 30.0,
+    "total": 230.0,
+    "informacion_adicional": "SERVICIOS MES DE DICIEMBRE 2026",
+    "observacion": "Confirmación visible del SRI",
+    "respuesta_sri": "0401995824001\nCERON TULCAN JHON MAICOL\n \n   Emisión - Factura\nConfiguración \nEmisión \nComprobantes \nAyuda \nFactura\nPendientes\nNueva factura\nNúmero de autorización:\n0212202601040199582400120011000000000699997556316\nNúmero de comprobante:\n001-100-000000069\nCorreo enviado a:\njuan.campana@fcomex.com\nVer RIDE\n\nFactura\n\nAdministración\n\nProductos y servicios\nwww.sri.gob.ec"
   }
 }
